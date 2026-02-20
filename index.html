@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Meu Mapa SIG</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v8.2.0/ol.css">
+    <style>
+            #map {
+            width: 100%;
+            height: 800px; 
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Teste</h1>
+    
+    <div style="margin-bottom: 10px;">
+        <button id="btn_s">Filtrar apenas estados que contem S no nome</button>
+        <button id="btn_limpar">Mostrar Todo o Brasil</button>
+       
+            <label for="range_slider">Valor entre 1 e 900:</label>
+            <input type="range" name="range_slider" id="qtd_slider" min="0" max="900">
+            <input type="number" name="number_box" id="qtd_box" min="0" max="900">
+            <script>
+                const rangeSlider = document.getElementById('qtd_slider');
+                const numberBox = document.getElementById('qtd_box');
+
+                function syncInputs(e) {
+                    const value = e.target.value;
+                    numberBox.value = value;
+                    rangeSlider.value = value;
+                }
+
+                rangeSlider.addEventListener('input', syncInputs);
+                numberBox.addEventListener('input', syncInputs);
+            </script>
+            <button id="btn_qtd_mn">Filtrar por quantidade de municípios</button>
+    </div>
+    
+    <div id="map"></div>
+    
+    <script type="module" src="./main.js"></script>
+</body>
+</html>
